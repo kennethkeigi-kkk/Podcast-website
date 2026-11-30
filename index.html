@@ -1,274 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fom Ni Gani?PODCAST </title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoM Ni gAni? Podcast</title>
 <style>
-    
-* {
-     * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f5f5;
-            color: #333;
-            line-height: 1.6;
-        }
+  :root {
+    --bg: #1e2a3b;
+    --text: #ececf2;
+    --muted: #9aa5b8;
+    --red: #B22222;
+    --flame: #ff6a1a;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
 
-        /* Navigation Bar */
-        nav {
-            background-color: #222;
-            padding: 15px 0;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-            font-size: 16px;
-        }
-        nav a:hover {
-            color: #B22222;
-        }
+  /* Navigation Bar */
+  nav {
+    background-color: #131c29;
+    padding: 15px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  nav a:hover { color: var(--flame); }
 
-        /* Hero / Header Section */
-        header {
-            background-color: #fff;
-            text-align: center;
-            padding: 60px 20px;
-            border-bottom: 4px solid #B22222;
-        }
-        h1 {
-            color: #B22222;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        .tagline {
-            font-size: 18px;
-            color: #666666;
-            margin-bottom: 25px;
-        }
-        .cta-btn {
-            display: inline-block;
-            background-color: #B22222;
-            color: #fff;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-        .cta-btn:hover {
-            background-color: #8b1a1a;
-        }
+  /* Hero: text on the left, cover picture on the right */
+  header {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 28px;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  .tagline {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .about {
+    font-size: 1.1rem;
+    color: #d3d8e3;
+    max-width: 34em;
+    margin-bottom: 28px;
+  }
+  .cta-btn {
+    display: inline-block;
+    background-color: var(--red);
+    color: #fff;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+  .cta-btn:hover { background-color: #8b1a1a; }
+  .cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #fff;
+    border: 3px solid #fff;
+    box-shadow: 8px 8px 0 #000;
+  }
 
-        /* Main Content Container */
-        .container {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-        section {
-            margin-bottom: 50px;
-        }
-        h2 {
-            color: #222;
-            border-left: 5px solid #B22222;
-            padding-left: 10px;
-            margin-bottom: 20px;
-        }
+  /* Main Content Container */
+  .container {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    padding: 0 20px;
+  }
+  section { margin-bottom: 50px; }
+  h2 {
+    color: var(--text);
+    border-left: 5px solid var(--red);
+    padding-left: 10px;
+    margin-bottom: 20px;
+  }
 
-        /* Episode Cards */
-        .episode-card {
-            background: #fff;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            text-align: left;
-        }
-        .episode-card h3 {
-            color: #B22222;
-            margin-bottom: 5px;
-        }
-        .episode-meta {
-            font-size: 0.85rem;
-            color: #888;
-            margin-bottom: 10px;
-        }
-        audio {
-            width: 100%;
-            margin-top: 10px;
-        }
+  /* Episode Cards */
+  .episode-card {
+    background: #fff;
+    color: #333;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  }
+  .episode-card h3 { color: var(--red); margin-bottom: 5px; }
+  .episode-meta { font-size: 0.85rem; color: #888; margin-bottom: 10px; }
+  audio { width: 100%; margin-top: 10px; }
 
-        /* About & Hosts Grid */
-        .hosts-grid {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .host-card {
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            flex: 1;
-            min-width: 240px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        .host-avatar {
-            width: 80px;
-            height: 80px;
-            background-color: #B22222;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: bold;
-            margin: 0 auto 15px;
-        }
+  /* Hosts */
+  .hosts-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+  .host-card {
+    background: #fff;
+    color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 240px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+  .host-avatar {
+    width: 80px;
+    height: 80px;
+    background-color: var(--red);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+  }
 
-        /* Subscribe / Feedback Form */
-        .subscribe-box {
-            background: #222;
-            color: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        .subscribe-box input[type="email"] {
-            padding: 10px;
-            width: 60%;
-            max-width: 300px;
-            border: none;
-            border-radius: 4px;
-            margin-right: 5px;
-        }
-        .subscribe-box button {
-            padding: 10px 20px;
-            background-color: #B22222;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+  /* Subscribe */
+  .subscribe-box {
+    background: #131c29;
+    color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .subscribe-box h2 { border-left: none; padding-left: 0; }
+  .subscribe-box input[type="email"] {
+    padding: 10px;
+    width: 60%;
+    max-width: 300px;
+    border: none;
+    border-radius: 4px;
+    margin-right: 5px;
+  }
+  .subscribe-box button {
+    padding: 10px 20px;
+    background-color: var(--red);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+  }
 
-        /* Footer */
-        footer {
-            background-color: #111;
-            color: #aaa;
-            text-align: center;
-            padding: 20px;
-            font-size: 0.9rem;
-        }
-    </style>
+  /* Footer */
+  footer {
+    background-color: #0d141e;
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+  }
+
+  /* Phones: stack the hero, picture on top */
+  @media (max-width: 820px) {
+    header { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+    .cover-wrap { order: -1; max-width: 380px; margin: 0 auto; }
+    .about { margin-left: auto; margin-right: auto; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <a href="#episodes">Episodes</a>
-        <a href="#about">About & Hosts</a>
-        <a href="#subscribe">Subscribe</a>
-    </nav>
+  <nav>
+    <a href="#episodes">Episodes</a>
+    <a href="#about">About &amp; Hosts</a>
+    <a href="#subscribe">Subscribe</a>
+  </nav>
 
-    <!-- Header / Hero -->
-    <header>
-        <h1>Welcome to The FoM Ni gAni? PODCAST</h1>
-        <p class="tagline"><em>Penye UTASKIA SMATA!, utaskia fine THANK YOU!, UTASKIA BANGO BIEE!</em></p>
-        <a href="#episodes" class="cta-btn">Listen to Latest Episode</a>
-    </header>
+  <header>
+    <div>
+      <h1>FoM Ni gAni? Podcast</h1>
+      <p class="tagline">Utaskia SMATA!</p>
+      <p class="about">Utaskia fine, THANK YOU! UTASKIA BANGO BIEE! New episodes are on the way. Subscribe so you don't miss one.</p>
+      <a href="#episodes" class="cta-btn">Listen to Latest Episode</a>
+    </div>
+    <div class="cover-wrap">
+      <img class="cover" src="cover.jpg" alt="FoM Ni gAni? Podcast logo with a flame">
+    </div>
+  </header>
 
-    <!-- Main Content -->
-    <main class="container">
+  <main class="container">
 
-        <!-- Episodes Section -->
-        <section id="episodes">
-            <h2>Latest Episodes</h2>
+    <section id="episodes">
+      <h2>Latest Episodes</h2>
 
-            <article class="episode-card">
-                <h3>EP 03: Weekend Plans & Nairobi Traffic Chronicles</h3>
-                <p class="episode-meta">Released: Nov 28, 2026 | Duration: 42 mins</p>
-                <p>We break down the funniest matatu moments of the week and debate where the actual "fom" is this Friday.</p>
-                <!-- HTML5 Audio Player (Replace src with your actual .mp3 file path) -->
-                <audio controls>
-                    <source src="episode3.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
-            </article>
+      <article class="episode-card">
+        <h3>EP 03: Weekend Plans &amp; Nairobi Traffic Chronicles</h3>
+        <p class="episode-meta">Released: Nov 28, 2026 | Duration: 42 mins</p>
+        <p>We break down the funniest matatu moments of the week and debate where the actual "fom" is this Friday.</p>
+        <audio controls>
+          <source src="episode3.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </article>
 
-            <article class="episode-card">
-                <h3>EP 02: Campus Life vs. Adulting</h3>
-                <p class="episode-meta">Released: Nov 21, 2026 | Duration: 38 mins</p>
-                <p>From surviving on HELB to paying KPLC tokens—unfiltered stories and laughs from the studio.</p>
-                <audio controls>
-                    <source src="episode2.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
-            </article>
+      <article class="episode-card">
+        <h3>EP 02: Campus Life vs. Adulting</h3>
+        <p class="episode-meta">Released: Nov 21, 2026 | Duration: 38 mins</p>
+        <p>From surviving on HELB to paying KPLC tokens—unfiltered stories and laughs from the studio.</p>
+        <audio controls>
+          <source src="episode2.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </article>
 
-            <article class="episode-card">
-                <h3>EP 01: Pilot — Hii Fom Ilianza Aje?</h3>
-                <p class="episode-meta">Released: Nov 14, 2026 | Duration: 30 mins</p>
-                <p>Meet the crew and find out what this podcast is all about. Pure vibes, zero filter.</p>
-                <audio controls>
-                    <source src="episode1.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
-            </article>
-        </section>
+      <article class="episode-card">
+        <h3>EP 01: Pilot — Hii Fom Ilianza Aje?</h3>
+        <p class="episode-meta">Released: Nov 14, 2026 | Duration: 30 mins</p>
+        <p>Meet the crew and find out what this podcast is all about. Pure vibes, zero filter.</p>
+        <audio controls>
+          <source src="episode1.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </article>
+    </section>
 
-        <!-- About & Hosts Section -->
-        <section id="about">
-            <h2>Meet The Hosts</h2>
-            <div class="hosts-grid">
-                <div class="host-card">
-                    <div class="host-avatar">H1</div>
-                    <h3>Host One</h3>
-                    <p>The master of hot takes, street slang, and keeping the energy at 100%.</p>
-                </div>
-                <div class="host-card">
-                    <div class="host-avatar">H2</div>
-                    <h3>Host Two</h3>
-                    <p>The voice of reason (sometimes) who brings the wildest stories to the mic.</p>
-                </div>
-                <div class="host-card">
-                    <div class="host-avatar">H3</div>
-                    <h3>Host Three</h3>
-                    <p>The hype coordinator and fact-checker who keeps the banter rolling.</p>
-                </div>
-            </div>
-        </section>
+    <section id="about">
+      <h2>Meet The Hosts</h2>
+      <div class="hosts-grid">
+        <div class="host-card">
+          <div class="host-avatar">H1</div>
+          <h3>Host One</h3>
+          <p>The master of hot takes, street slang, and keeping the energy at 100%.</p>
+        </div>
+        <div class="host-card">
+          <div class="host-avatar">H2</div>
+          <h3>Host Two</h3>
+          <p>The voice of reason (sometimes) who brings the wildest stories to the mic.</p>
+        </div>
+        <div class="host-card">
+          <div class="host-avatar">H3</div>
+          <h3>Host Three</h3>
+          <p>The hype coordinator and fact-checker who keeps the banter rolling.</p>
+        </div>
+      </div>
+    </section>
 
-        <!-- Subscribe Section -->
-        <section id="subscribe" class="subscribe-box">
-            <h2>Never Miss a Fom!</h2>
-            <p style="margin-bottom: 15px; color: #ddd;">Drop your email to get notified whenever a new episode drops.</p>
-            <form action="#" method="POST">
-                
-                <input type="email" placeholder="Enter your email address" required>
-                <button type="submit">Subscribe</button>
-            </form>
-        </section>
-    </main>
+    <section id="subscribe" class="subscribe-box">
+      <h2>Never Miss a Fom!</h2>
+      <p style="margin-bottom: 15px; color: #ddd;">Drop your email to get notified whenever a new episode drops.</p>
+      <form action="#" method="POST">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Fom Ni Gani? Podcast. All Rights Reserved.</p>
-        <p>Follow us on Spotify | Apple Podcasts | YouTube | Instagram</p>
-    </footer>
-    </style>
-</head>
+  <footer>
+    <p>&copy; 2026 Fom Ni Gani? Podcast. All Rights Reserved.</p>
+    <p>Follow us on Spotify | Apple Podcasts | YouTube | Instagram</p>
+  </footer>
+
 </body>
 </html>
