@@ -42,6 +42,22 @@
     font-size: 16px;
   }
   nav a:hover { color: var(--flame); }
+  nav a {
+  display: inline-block;
+}
+
+nav a::after {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 0;
+  background: var(--flame);
+  transition: width 0.25s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
 
   /* Hero: text on the left, cover picture on the right */
   header {
@@ -53,6 +69,9 @@
     margin: 0 auto;
     padding: 60px 28px;
   }
+  header {
+  overflow-x: clip;
+}
   h1 {
     font-size: clamp(2.4rem, 6vw, 4.5rem);
     line-height: 1.05;
@@ -82,15 +101,33 @@
     transition: background 0.3s;
   }
   .cta-btn:hover { background-color: #8b1a1a; }
-  .cover {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    background: #fff;
-    border: 3px solid #fff;
-    box-shadow: 8px 8px 0 #000;
-  }
+    .cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #fff;
+  border: 4px solid var(--flame);
+  box-shadow: 8px 8px 0 #000;
+  border-radius: 50%;
+}
+  
+  .cover-wrap {
+  position: relative;
+}
+
+.cover-wrap::before {
+  content: "";
+  position: absolute;
+    inset: -60px;
+  background: radial-gradient(closest-side, rgba(255, 106, 26, 0.6) 70%, transparent 100%);
+  z-index: 0;
+}
+
+.cover {
+  position: relative;
+  z-index: 1;
+}
 
   /* Main Content Container */
   .container {
@@ -117,7 +154,31 @@
   }
   .episode-card h3 { color: var(--red); margin-bottom: 5px; }
   .episode-meta { font-size: 0.85rem; color: #888; margin-bottom: 10px; }
+  .badge {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.badge.new {
+  background: var(--flame);
+  margin-left: 6px;
+}
   audio { width: 100%; margin-top: 10px; }
+    video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 10px;
+    border-radius: 6px;
+    background: #000;
+  }
 
   /* Hosts */
   .hosts-grid { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -144,6 +205,17 @@
     font-weight: bold;
     margin: 0 auto 15px;
   }
+  /* Card hover lift */
+.episode-card,
+.host-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.episode-card:hover,
+.host-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+}
 
   /* Subscribe */
   .subscribe-box {
@@ -171,6 +243,7 @@
     cursor: pointer;
     font-weight: bold;
   }
+  #subscribe-msg { margin-top: 12px; color: var(--flame); font-weight: bold; }
 
   /* Footer */
   footer {
@@ -187,6 +260,18 @@
     .cover-wrap { order: -1; max-width: 380px; margin: 0 auto; }
     .about { margin-left: auto; margin-right: auto; }
   }
+    .download-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: var(--red);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+  .download-btn:hover { background-color: #8b1a1a; }
 </style>
 </head>
 <body>
@@ -215,17 +300,20 @@
       <h2>Latest Episodes</h2>
 
       <article class="episode-card">
-        <h3>EP 03: Weekend Plans &amp; Nairobi Traffic Chronicles</h3>
+        <span class="badge">EP 03</span><span class="badge new">NEW</span>
+        <h3>Weekend Plans &amp; Nairobi Traffic Chronicles</h3>
         <p class="episode-meta">Released: Nov 28, 2026 | Duration: 42 mins</p>
         <p>We break down the funniest matatu moments of the week and debate where the actual "fom" is this Friday.</p>
-        <audio controls>
-          <source src="episode3.mp3" type="audio/mpeg">
-          Your browser does not support the audio element.
-        </audio>
+                <video controls preload="metadata" playsinline>
+          <source src="episode3.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+                <a class="download-btn" href="episode3.mp4" download="FoM-Ni-gAni-EP03.mp4">Download episode</a>
       </article>
 
       <article class="episode-card">
-        <h3>EP 02: Campus Life vs. Adulting</h3>
+          <span class="badge">EP 02</span>
+        <h3>Campus Life vs. Adulting</h3>
         <p class="episode-meta">Released: Nov 21, 2026 | Duration: 38 mins</p>
         <p>From surviving on HELB to paying KPLC tokens—unfiltered stories and laughs from the studio.</p>
         <audio controls>
@@ -235,7 +323,8 @@
       </article>
 
       <article class="episode-card">
-        <h3>EP 01: Pilot — Hii Fom Ilianza Aje?</h3>
+         <span class="badge">EP 01</span>
+        <h3>Pilot — Hii Fom Ilianza Aje?</h3>
         <p class="episode-meta">Released: Nov 14, 2026 | Duration: 30 mins</p>
         <p>Meet the crew and find out what this podcast is all about. Pure vibes, zero filter.</p>
         <audio controls>
@@ -269,10 +358,12 @@
     <section id="subscribe" class="subscribe-box">
       <h2>Never Miss a Fom!</h2>
       <p style="margin-bottom: 15px; color: #ddd;">Drop your email to get notified whenever a new episode drops.</p>
-      <form action="#" method="POST">
-        <input type="email" placeholder="Enter your email address" required>
+            <form id="subscribe-form" action="#" method="POST">
+        <input id="email-input" type="email" placeholder="Enter your email address" required>
         <button type="submit">Subscribe</button>
       </form>
+      </form>
+      <p id="subscribe-msg"></p>
     </section>
   </main>
 
@@ -281,5 +372,61 @@
     <p>Follow us on Spotify | Apple Podcasts | YouTube | Instagram</p>
   </footer>
 
-</body>
+<script>
+  const form = document.getElementById('subscribe-form');
+  const emailInput = document.getElementById('email-input');
+  const msg = document.getElementById('subscribe-msg');
+
+  function getSubscribers() {
+    try {
+      return JSON.parse(localStorage.getItem('subscribers')) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const email = emailInput.value.trim().toLowerCase();
+    const list = getSubscribers();
+
+    if (list.some(s => s.email === email)) {
+      msg.textContent = "You're already subscribed!";
+      return;
+    }
+
+    list.push({ email: email, joined: new Date().toISOString().slice(0, 10) });
+    localStorage.setItem('subscribers', JSON.stringify(list));
+    msg.textContent = "Thanks for subscribing! You're on the list.";
+    form.reset();
+  });
+  // Resume where the visitor left off
+  document.querySelectorAll('audio, video').forEach(function (player) {
+    const key = 'progress:' + player.querySelector('source').getAttribute('src');
+
+    function restore() {
+      const saved = parseFloat(localStorage.getItem(key));
+      if (saved && saved < player.duration - 2) {
+        player.currentTime = saved;
+      }
+    }
+
+    // jump to the saved time once the file is ready
+    if (player.readyState >= 1) {
+      restore();
+    } else {
+      player.addEventListener('loadedmetadata', restore);
+    }
+
+    // while playing, keep saving the current time
+    player.addEventListener('timeupdate', function () {
+      localStorage.setItem(key, player.currentTime);
+    });
+
+    // if it finishes, forget the position so it starts fresh next time
+    player.addEventListener('ended', function () {
+      localStorage.removeItem(key);
+    });
+  });
+</script></body>
 </html>
