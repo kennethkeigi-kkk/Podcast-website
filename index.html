@@ -151,6 +151,7 @@ nav a:hover::after {
   }
   .episode-card h3 { color: var(--red); margin-bottom: 5px; }
   .episode-meta { font-size: 0.85rem; color: #888; margin-bottom: 10px; }
+<<<<<<< HEAD
   .badge {
   display: inline-block;
   background: var(--red);
@@ -175,6 +176,12 @@ nav a:hover::after {
     margin-top: 10px;
     border-radius: 6px;
     background: #000;
+=======
+  audio {
+    width: 100%;
+    margin-top: 12px;
+    border-radius: 4px;
+>>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
   }
 
   /* Hosts */
@@ -240,7 +247,11 @@ nav a:hover::after {
     cursor: pointer;
     font-weight: bold;
   }
+<<<<<<< HEAD
   #subscribe-msg { margin-top: 12px; color: var(--flame); font-weight: bold; }
+=======
+  .subscribe-box button:hover { background-color: #8b1a1a; }
+>>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
 
   /* Footer */
   footer {
@@ -301,11 +312,18 @@ nav a:hover::after {
         <h3>Weekend Plans &amp; Nairobi Traffic Chronicles</h3>
         <p class="episode-meta">Released: Nov 28, 2026 | Duration: 42 mins</p>
         <p>We break down the funniest matatu moments of the week and debate where the actual "fom" is this Friday.</p>
+<<<<<<< HEAD
                 <video controls preload="metadata" playsinline>
           <source src="episode3.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
                 <a class="download-btn" href="episode3.mp4" download="FoM-Ni-gAni-EP03.mp4">Download episode</a>
+=======
+        <audio controls preload="metadata">
+          <source src="episode3.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+>>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
       </article>
 
       <article class="episode-card">
@@ -313,7 +331,7 @@ nav a:hover::after {
         <h3>Campus Life vs. Adulting</h3>
         <p class="episode-meta">Released: Nov 21, 2026 | Duration: 38 mins</p>
         <p>From surviving on HELB to paying KPLC tokens—unfiltered stories and laughs from the studio.</p>
-        <audio controls>
+        <audio controls preload="metadata">
           <source src="episode2.mp3" type="audio/mpeg">
           Your browser does not support the audio element.
         </audio>
@@ -324,7 +342,7 @@ nav a:hover::after {
         <h3>Pilot — Hii Fom Ilianza Aje?</h3>
         <p class="episode-meta">Released: Nov 14, 2026 | Duration: 30 mins</p>
         <p>Meet the crew and find out what this podcast is all about. Pure vibes, zero filter.</p>
-        <audio controls>
+        <audio controls preload="metadata">
           <source src="episode1.mp3" type="audio/mpeg">
           Your browser does not support the audio element.
         </audio>
@@ -355,12 +373,20 @@ nav a:hover::after {
     <section id="subscribe" class="subscribe-box">
       <h2>Never Miss a Fom!</h2>
       <p style="margin-bottom: 15px; color: #ddd;">Drop your email to get notified whenever a new episode drops.</p>
+<<<<<<< HEAD
             <form id="subscribe-form" action="#" method="POST">
         <input id="email-input" type="email" placeholder="Enter your email address" required>
         <button type="submit">Subscribe</button>
       </form>
       </form>
       <p id="subscribe-msg"></p>
+=======
+      <form onsubmit="handleSubscribe(event)">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p id="sub-count" style="margin-top: 12px; font-size: 0.85rem; color: var(--muted);"></p>
+>>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
     </section>
   </main>
 
@@ -369,6 +395,7 @@ nav a:hover::after {
     <p>Follow us on Spotify | Apple Podcasts | YouTube | Instagram</p>
   </footer>
 
+<<<<<<< HEAD
 <script>
   const form = document.getElementById('subscribe-form');
   const emailInput = document.getElementById('email-input');
@@ -426,4 +453,73 @@ nav a:hover::after {
     });
   });
 </script></body>
+=======
+  <script>
+    const DB_KEY = "fom_podcast_subscribers";
+
+    function readDb() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (error) {
+        console.error("Error reading from database:", error);
+        return [];
+      }
+    }
+
+    function writeDb(obj) {
+      if (!obj) {
+        return console.log("No object provided to write to the database.");
+      }
+      try {
+        const jsonData = JSON.stringify(obj, null, 2);
+        localStorage.setItem(DB_KEY, jsonData);
+        return console.log("Successfully wrote to the database.");
+      } catch (error) {
+        return console.error("Error writing to the database:", error);
+      }
+    }
+
+    function updateSubscriberCount() {
+      const list = readDb();
+      const el = document.getElementById("sub-count");
+      if (el && list.length > 0) {
+        el.textContent = `Saved subscribers in browser storage: ${list.length}`;
+      }
+    }
+
+    function handleSubscribe(event) {
+      event.preventDefault();
+      const input = event.target.querySelector('input[type="email"]');
+      const email = input.value.trim().toLowerCase();
+      if (!email) return;
+
+      const subscribers = readDb();
+      if (!subscribers.includes(email)) {
+        subscribers.push(email);
+        writeDb(subscribers);
+      }
+
+      updateSubscriberCount();
+      alert(`Asante! ${email} is subscribed to Fom Ni Gani? Podcast.`);
+      event.target.reset();
+    }
+
+    // Pause other episodes when one starts playing
+    document.addEventListener("play", function(e) {
+      if (e.target && e.target.tagName === "AUDIO") {
+        const audios = document.getElementsByTagName("audio");
+        for (let i = 0; i < audios.length; i++) {
+          if (audios[i] !== e.target) {
+            audios[i].pause();
+          }
+        }
+      }
+    }, true);
+
+    updateSubscriberCount();
+  </script>
+
+</body>
+>>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
 </html>
