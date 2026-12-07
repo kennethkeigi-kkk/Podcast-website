@@ -117,7 +117,11 @@
   }
   .episode-card h3 { color: var(--red); margin-bottom: 5px; }
   .episode-meta { font-size: 0.85rem; color: #888; margin-bottom: 10px; }
-  audio { width: 100%; margin-top: 10px; }
+  audio {
+    width: 100%;
+    margin-top: 12px;
+    border-radius: 4px;
+  }
 
   /* Hosts */
   .hosts-grid { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -171,6 +175,7 @@
     cursor: pointer;
     font-weight: bold;
   }
+  .subscribe-box button:hover { background-color: #8b1a1a; }
 
   /* Footer */
   footer {
@@ -218,7 +223,7 @@
         <h3>EP 03: Weekend Plans &amp; Nairobi Traffic Chronicles</h3>
         <p class="episode-meta">Released: Nov 28, 2026 | Duration: 42 mins</p>
         <p>We break down the funniest matatu moments of the week and debate where the actual "fom" is this Friday.</p>
-        <audio controls>
+        <audio controls preload="metadata">
           <source src="episode3.mp3" type="audio/mpeg">
           Your browser does not support the audio element.
         </audio>
@@ -228,7 +233,7 @@
         <h3>EP 02: Campus Life vs. Adulting</h3>
         <p class="episode-meta">Released: Nov 21, 2026 | Duration: 38 mins</p>
         <p>From surviving on HELB to paying KPLC tokens—unfiltered stories and laughs from the studio.</p>
-        <audio controls>
+        <audio controls preload="metadata">
           <source src="episode2.mp3" type="audio/mpeg">
           Your browser does not support the audio element.
         </audio>
@@ -238,7 +243,7 @@
         <h3>EP 01: Pilot — Hii Fom Ilianza Aje?</h3>
         <p class="episode-meta">Released: Nov 14, 2026 | Duration: 30 mins</p>
         <p>Meet the crew and find out what this podcast is all about. Pure vibes, zero filter.</p>
-        <audio controls>
+        <audio controls preload="metadata">
           <source src="episode1.mp3" type="audio/mpeg">
           Your browser does not support the audio element.
         </audio>
@@ -269,10 +274,11 @@
     <section id="subscribe" class="subscribe-box">
       <h2>Never Miss a Fom!</h2>
       <p style="margin-bottom: 15px; color: #ddd;">Drop your email to get notified whenever a new episode drops.</p>
-      <form action="#" method="POST">
+      <form onsubmit="handleSubscribe(event)">
         <input type="email" placeholder="Enter your email address" required>
         <button type="submit">Subscribe</button>
       </form>
+      <p id="sub-count" style="margin-top: 12px; font-size: 0.85rem; color: var(--muted);"></p>
     </section>
   </main>
 
@@ -280,6 +286,72 @@
     <p>&copy; 2026 Fom Ni Gani? Podcast. All Rights Reserved.</p>
     <p>Follow us on Spotify | Apple Podcasts | YouTube | Instagram</p>
   </footer>
+
+  <script>
+    const DB_KEY = "fom_podcast_subscribers";
+
+    function readDb() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (error) {
+        console.error("Error reading from database:", error);
+        return [];
+      }
+    }
+
+    function writeDb(obj) {
+      if (!obj) {
+        return console.log("No object provided to write to the database.");
+      }
+      try {
+        const jsonData = JSON.stringify(obj, null, 2);
+        localStorage.setItem(DB_KEY, jsonData);
+        return console.log("Successfully wrote to the database.");
+      } catch (error) {
+        return console.error("Error writing to the database:", error);
+      }
+    }
+
+    function updateSubscriberCount() {
+      const list = readDb();
+      const el = document.getElementById("sub-count");
+      if (el && list.length > 0) {
+        el.textContent = `Saved subscribers in browser storage: ${list.length}`;
+      }
+    }
+
+    function handleSubscribe(event) {
+      event.preventDefault();
+      const input = event.target.querySelector('input[type="email"]');
+      const email = input.value.trim().toLowerCase();
+      if (!email) return;
+
+      const subscribers = readDb();
+      if (!subscribers.includes(email)) {
+        subscribers.push(email);
+        writeDb(subscribers);
+      }
+
+      updateSubscriberCount();
+      alert(`Asante! ${email} is subscribed to Fom Ni Gani? Podcast.`);
+      event.target.reset();
+    }
+
+    // Pause other episodes when one starts playing
+    document.addEventListener("play", function(e) {
+      if (e.target && e.target.tagName === "AUDIO") {
+        const audios = document.getElementsByTagName("audio");
+        for (let i = 0; i < audios.length; i++) {
+          if (audios[i] !== e.target) {
+            audios[i].pause();
+          }
+        }
+      }
+    }, true);
+
+    updateSubscriberCount();
+  </script>
 
 </body>
 </html>
