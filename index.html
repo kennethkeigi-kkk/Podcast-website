@@ -459,33 +459,50 @@ window.episodesReady.then(function () {
 <!-- 3. Subscribe, resume playback, pause other episodes -->
 <script>
   // --- Subscribe: saves emails as a JSON list in localStorage (demo) ---
-  const form = document.getElementById('subscribe-form');
-  const emailInput = document.getElementById('email-input');
-  const msg = document.getElementById('subscribe-msg');
+ const form = document.getElementById('subscribe-form');
+const emailInput = document.getElementById('email-input');
+const msg = document.getElementById('subscribe-msg');
 
-  function getSubscribers() {
+function getSubscribers() {
     try {
-      return JSON.parse(localStorage.getItem('subscribers')) || [];
+        return JSON.parse(localStorage.getItem('subscribers')) || [];
     } catch {
-      return [];
+        return [];
     }
-  }
+}
 
-  form.addEventListener('submit', function (e) {
+form.addEventListener('submit', function (e) {
     e.preventDefault();
+
     const email = emailInput.value.trim().toLowerCase();
     const list = getSubscribers();
 
-    if (list.some(s => s.email === email)) {
-      msg.textContent = "You're already subscribed!";
-      return;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        msg.textContent = "Please enter a valid email address.";
+        msg.style.color = "red";
+        return;
     }
 
-    list.push({ email: email, joined: new Date().toISOString().slice(0, 10) });
+    if (list.some(s => s.email === email)) {
+        msg.textContent = "You're already subscribed!";
+        msg.style.color = "lightgreen";
+        return;
+    }
+
+    list.push({
+        email: email,
+        joined: new Date().toISOString().slice(0, 10)
+    });
+
     localStorage.setItem('subscribers', JSON.stringify(list));
-    msg.textContent = "Thanks for subscribing! You're on the list.";
+
+    msg.textContent = "Thanks for subscribing! live the moment.";
+    msg.style.color = "orange";
+
     form.reset();
-  });
+});
 
   // --- Resume where the visitor left off (waits for the episode cards) ---
   window.episodesReady.then(function () {
