@@ -188,19 +188,16 @@
     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
     text-align: center;
   }
-  .host-avatar {
-    width: 80px;
-    height: 80px;
-    background-color: var(--red);
-    color: white;
+    .host-avatar {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    font-weight: bold;
+    border: 3px solid var(--flame);
     margin: 0 auto 15px;
   }
+  
 
   /* Card hover lift */
   .episode-card, .host-card {
@@ -290,17 +287,17 @@
       <h2>Meet The Hosts</h2>
       <div class="hosts-grid">
         <div class="host-card">
-          <div class="host-avatar">RJ</div>
+                   <img class="host-avatar" src="images/ronny.jpg" alt="Ronny"> 
           <h3>Ronny</h3>
           <p>The master of hot takes, street slang, and keeping the energy at 100%.</p>
         </div>
         <div class="host-card">
-          <div class="host-avatar">KKK</div>
+                    <img class="host-avatar" src="images/ken.jpg" alt="Ken">
           <h3>Ken</h3>
           <p>The voice of reason (sometimes) who brings the wildest stories to the mic.</p>
         </div>
         <div class="host-card">
-          <div class="host-avatar">M_wg</div>
+                    <img class="host-avatar" src="images/martoh.jpg" alt="Martoh">
           <h3>Martoh</h3>
           <p>The hype coordinator and fact-checker who keeps the banter rolling.</p>
         </div>
