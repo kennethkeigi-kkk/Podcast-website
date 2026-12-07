@@ -199,6 +199,15 @@
   }
   
 
+  /* Hosts inside the hero: compact so all three fit in the text column */
+  .hero-hosts { margin-bottom: 28px; }
+  .hero-hosts h2 { font-size: 1.2rem; margin-bottom: 14px; }
+  .hero-hosts .hosts-grid { gap: 12px; }
+  .hero-hosts .host-card { min-width: 0; padding: 12px; }
+  .hero-hosts .host-avatar { width: 72px; height: 72px; margin-bottom: 8px; }
+  .hero-hosts .host-card h3 { font-size: 1rem; }
+  .hero-hosts .host-card p { font-size: 0.8rem; line-height: 1.4; }
+
   /* Card hover lift */
   .episode-card, .host-card {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -267,6 +276,28 @@
       <h1>FoM Ni gAni? Podcast</h1>
       <p class="tagline">Utaskia SMATA!</p>
       <p class="about">Utaskia fine, THANK YOU! UTASKIA BANGO BIEE! New episodes are on the way. Subscribe so you don't miss one.</p>
+
+      <div id="about" class="hero-hosts">
+        <h2>Meet The Hosts</h2>
+        <div class="hosts-grid">
+          <div class="host-card">
+            <img class="host-avatar" src="images/ronny.jpg" alt="Ronny">
+            <h3>Ronny</h3>
+            <p>The master of hot takes, street slang, and keeping the energy at 100%.</p>
+          </div>
+          <div class="host-card">
+            <img class="host-avatar" src="images/ken.jpg" alt="Ken">
+            <h3>Ken</h3>
+            <p>The voice of reason (sometimes) who brings the wildest stories to the mic.</p>
+          </div>
+          <div class="host-card">
+            <img class="host-avatar" src="images/martoh.jpg" alt="Martoh">
+            <h3>Martoh</h3>
+            <p>The hype coordinator and fact-checker who keeps the banter rolling.</p>
+          </div>
+        </div>
+      </div>
+
       <a href="#episodes" class="cta-btn">Listen to Latest Episode</a>
     </div>
     <div class="cover-wrap">
@@ -281,27 +312,6 @@
       <input id="episode-search" type="search" placeholder="Search episodes, e.g. matatu, HELB" aria-label="Search episodes">
       <div id="episode-list"></div>
       <p id="no-results" hidden>No episodes match your search.</p>
-    </section>
-
-    <section id="about">
-      <h2>Meet The Hosts</h2>
-      <div class="hosts-grid">
-        <div class="host-card">
-                   <img class="host-avatar" src="images/ronny.jpg" alt="Ronny"> 
-          <h3>Ronny</h3>
-          <p>The master of hot takes, street slang, and keeping the energy at 100%.</p>
-        </div>
-        <div class="host-card">
-                    <img class="host-avatar" src="images/ken.jpg" alt="Ken">
-          <h3>Ken</h3>
-          <p>The voice of reason (sometimes) who brings the wildest stories to the mic.</p>
-        </div>
-        <div class="host-card">
-                    <img class="host-avatar" src="images/martoh.jpg" alt="Martoh">
-          <h3>Martoh</h3>
-          <p>The hype coordinator and fact-checker who keeps the banter rolling.</p>
-        </div>
-      </div>
     </section>
 
     <section id="subscribe" class="subscribe-box">
