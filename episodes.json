@@ -1,0 +1,30 @@
+[
+  {
+    "number": 3,
+    "isNew": true,
+    "title": "Weekend Plans & Nairobi Traffic Chronicles",
+    "released": "Nov 28, 2026",
+    "duration": "42 mins",
+    "description": "We break down the funniest matatu moments of the week and debate where the actual \"fom\" is this Friday.",
+    "video": "episode3.mp4",
+    "keywords": "matatu nairobi traffic jam commute weekend plans friday fom funny"
+  },
+  {
+    "number": 2,
+    "title": "Campus Life vs. Adulting",
+    "released": "Nov 21, 2026",
+    "duration": "38 mins",
+    "description": "From surviving on HELB to paying KPLC tokens—unfiltered stories and laughs from the studio.",
+    "audio": "episode2.mp3",
+    "keywords": "campus university student helb loan kplc tokens electricity rent budget money"
+  },
+  {
+    "number": 1,
+    "title": "Pilot — Hii Fom Ilianza Aje?",
+    "released": "Nov 14, 2026",
+    "duration": "30 mins",
+    "description": "Meet the crew and find out what this podcast is all about. Pure vibes, zero filter.",
+    "audio": "episode1.mp3",
+    "keywords": "pilot first episode intro crew hosts ronny ken martoh vibes"
+  }
+]

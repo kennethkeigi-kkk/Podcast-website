@@ -13,11 +13,7 @@
     --red: #B22222;
     --flame: #ff6a1a;
   }
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--bg);
@@ -35,6 +31,7 @@
     z-index: 100;
   }
   nav a {
+    display: inline-block;
     color: #fff;
     text-decoration: none;
     margin: 0 15px;
@@ -42,24 +39,17 @@
     font-size: 16px;
   }
   nav a:hover { color: var(--flame); }
-  nav a {
-  display: inline-block;
-}
+  nav a::after {
+    content: "";
+    display: block;
+    height: 2px;
+    width: 0;
+    background: var(--flame);
+    transition: width 0.25s ease;
+  }
+  nav a:hover::after { width: 100%; }
 
-nav a::after {
-  content: "";
-  display: block;
-  height: 2px;
-  width: 0;
-  background: var(--flame);
-  transition: width 0.25s ease;
-}
-
-nav a:hover::after {
-  width: 100%;
-}
-
-  /* Hero: text on the left, cover picture on the right */
+  /* Hero */
   header {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -68,6 +58,7 @@ nav a:hover::after {
     max-width: 1200px;
     margin: 0 auto;
     padding: 60px 28px;
+    overflow-x: clip;
   }
   h1 {
     font-size: clamp(2.4rem, 6vw, 4.5rem);
@@ -98,40 +89,29 @@ nav a:hover::after {
     transition: background 0.3s;
   }
   .cta-btn:hover { background-color: #8b1a1a; }
-    .cover {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  background: #fff;
-  border: 4px solid var(--flame);
-  box-shadow: 8px 8px 0 #000;
-  border-radius: 50%;
-}
-  
-  .cover-wrap {
-  position: relative;
-}
-
-.cover-wrap::before {
-  content: "";
-  position: absolute;
+  .cover-wrap { position: relative; }
+  .cover-wrap::before {
+    content: "";
+    position: absolute;
     inset: -60px;
-  background: radial-gradient(closest-side, rgba(255, 106, 26, 0.6) 70%, transparent 100%);
-  z-index: 0;
-}
-
-.cover {
-  position: relative;
-  z-index: 1;
-}
-
-  /* Main Content Container */
-  .container {
-    max-width: 900px;
-    margin: 20px auto 40px;
-    padding: 0 20px;
+    background: radial-gradient(closest-side, rgba(255, 106, 26, 0.6) 70%, transparent 100%);
+    z-index: 0;
   }
+  .cover {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #fff;
+    border: 4px solid var(--flame);
+    box-shadow: 8px 8px 0 #000;
+    border-radius: 50%;
+  }
+
+  /* Main content */
+  .container { max-width: 900px; margin: 20px auto 40px; padding: 0 20px; }
   section { margin-bottom: 50px; }
   h2 {
     color: var(--text);
@@ -140,7 +120,18 @@ nav a:hover::after {
     margin-bottom: 20px;
   }
 
-  /* Episode Cards */
+  /* Episode search */
+  #episode-search {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  #no-results { color: var(--muted); }
+
+  /* Episode cards */
   .episode-card {
     background: #fff;
     color: #333;
@@ -151,38 +142,39 @@ nav a:hover::after {
   }
   .episode-card h3 { color: var(--red); margin-bottom: 5px; }
   .episode-meta { font-size: 0.85rem; color: #888; margin-bottom: 10px; }
-<<<<<<< HEAD
   .badge {
-  display: inline-block;
-  background: var(--red);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-
-.badge.new {
-  background: var(--flame);
-  margin-left: 6px;
-}
-  audio { width: 100%; margin-top: 10px; }
-    video {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .badge.new { background: var(--flame); margin-left: 6px; }
+  audio { width: 100%; margin-top: 12px; border-radius: 4px; }
+  video {
     display: block;
     width: 100%;
     max-width: 100%;
     margin-top: 10px;
     border-radius: 6px;
     background: #000;
-=======
-  audio {
-    width: 100%;
-    margin-top: 12px;
-    border-radius: 4px;
->>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
   }
+  .download-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: var(--red);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+  .download-btn:hover { background-color: #8b1a1a; }
 
   /* Hosts */
   .hosts-grid { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -209,17 +201,15 @@ nav a:hover::after {
     font-weight: bold;
     margin: 0 auto 15px;
   }
-  /* Card hover lift */
-.episode-card,
-.host-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
 
-.episode-card:hover,
-.host-card:hover {
-  transform: translateY(-12px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
-}
+  /* Card hover lift */
+  .episode-card, .host-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .episode-card:hover, .host-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  }
 
   /* Subscribe */
   .subscribe-box {
@@ -247,11 +237,8 @@ nav a:hover::after {
     cursor: pointer;
     font-weight: bold;
   }
-<<<<<<< HEAD
-  #subscribe-msg { margin-top: 12px; color: var(--flame); font-weight: bold; }
-=======
   .subscribe-box button:hover { background-color: #8b1a1a; }
->>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
+  #subscribe-msg { margin-top: 12px; color: var(--flame); font-weight: bold; }
 
   /* Footer */
   footer {
@@ -262,24 +249,12 @@ nav a:hover::after {
     font-size: 0.9rem;
   }
 
-  /* Phones: stack the hero, picture on top */
+  /* Phones */
   @media (max-width: 820px) {
     header { grid-template-columns: 1fr; gap: 32px; text-align: center; }
     .cover-wrap { order: -1; max-width: 380px; margin: 0 auto; }
     .about { margin-left: auto; margin-right: auto; }
   }
-    .download-btn {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 8px 16px;
-    background-color: var(--red);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 4px;
-    font-weight: bold;
-    font-size: 0.9rem;
-  }
-  .download-btn:hover { background-color: #8b1a1a; }
 </style>
 </head>
 <body>
@@ -306,47 +281,9 @@ nav a:hover::after {
 
     <section id="episodes">
       <h2>Latest Episodes</h2>
-
-      <article class="episode-card">
-        <span class="badge">EP 03</span><span class="badge new">NEW</span>
-        <h3>Weekend Plans &amp; Nairobi Traffic Chronicles</h3>
-        <p class="episode-meta">Released: Nov 28, 2026 | Duration: 42 mins</p>
-        <p>We break down the funniest matatu moments of the week and debate where the actual "fom" is this Friday.</p>
-<<<<<<< HEAD
-                <video controls preload="metadata" playsinline>
-          <source src="episode3.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-                <a class="download-btn" href="episode3.mp4" download="FoM-Ni-gAni-EP03.mp4">Download episode</a>
-=======
-        <audio controls preload="metadata">
-          <source src="episode3.mp3" type="audio/mpeg">
-          Your browser does not support the audio element.
-        </audio>
->>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
-      </article>
-
-      <article class="episode-card">
-          <span class="badge">EP 02</span>
-        <h3>Campus Life vs. Adulting</h3>
-        <p class="episode-meta">Released: Nov 21, 2026 | Duration: 38 mins</p>
-        <p>From surviving on HELB to paying KPLC tokens—unfiltered stories and laughs from the studio.</p>
-        <audio controls preload="metadata">
-          <source src="episode2.mp3" type="audio/mpeg">
-          Your browser does not support the audio element.
-        </audio>
-      </article>
-
-      <article class="episode-card">
-         <span class="badge">EP 01</span>
-        <h3>Pilot — Hii Fom Ilianza Aje?</h3>
-        <p class="episode-meta">Released: Nov 14, 2026 | Duration: 30 mins</p>
-        <p>Meet the crew and find out what this podcast is all about. Pure vibes, zero filter.</p>
-        <audio controls preload="metadata">
-          <source src="episode1.mp3" type="audio/mpeg">
-          Your browser does not support the audio element.
-        </audio>
-      </article>
+      <input id="episode-search" type="search" placeholder="Search episodes, e.g. matatu, HELB" aria-label="Search episodes">
+      <div id="episode-list"></div>
+      <p id="no-results" hidden>No episodes match your search.</p>
     </section>
 
     <section id="about">
@@ -373,20 +310,11 @@ nav a:hover::after {
     <section id="subscribe" class="subscribe-box">
       <h2>Never Miss a Fom!</h2>
       <p style="margin-bottom: 15px; color: #ddd;">Drop your email to get notified whenever a new episode drops.</p>
-<<<<<<< HEAD
-            <form id="subscribe-form" action="#" method="POST">
+      <form id="subscribe-form" action="#" method="POST">
         <input id="email-input" type="email" placeholder="Enter your email address" required>
         <button type="submit">Subscribe</button>
       </form>
-      </form>
       <p id="subscribe-msg"></p>
-=======
-      <form onsubmit="handleSubscribe(event)">
-        <input type="email" placeholder="Enter your email address" required>
-        <button type="submit">Subscribe</button>
-      </form>
-      <p id="sub-count" style="margin-top: 12px; font-size: 0.85rem; color: var(--muted);"></p>
->>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
     </section>
   </main>
 
@@ -395,8 +323,135 @@ nav a:hover::after {
     <p>Follow us on Spotify | Apple Podcasts | YouTube | Instagram</p>
   </footer>
 
-<<<<<<< HEAD
+<!-- 1. Episodes: built from episodes.json. The scripts below wait for this. -->
 <script>
+window.episodesReady = fetch('episodes.json')
+  .then((res) => res.json())
+  .then((episodes) => {
+    const list = document.getElementById('episode-list');
+
+    episodes.forEach((ep) => {
+      const card = document.createElement('article');
+      card.className = 'episode-card';
+      card.dataset.keywords = ep.keywords || '';
+
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = 'EP 0' + ep.number;
+      card.appendChild(badge);
+
+      if (ep.isNew) {
+        const tag = document.createElement('span');
+        tag.className = 'badge new';
+        tag.textContent = 'NEW';
+        card.appendChild(tag);
+      }
+
+      const title = document.createElement('h3');
+      title.textContent = ep.title;
+
+      const meta = document.createElement('p');
+      meta.className = 'episode-meta';
+      meta.textContent = 'Released: ' + ep.released + ' | Duration: ' + ep.duration;
+
+      const desc = document.createElement('p');
+      desc.textContent = ep.description;
+
+      card.append(title, meta, desc);
+
+      if (ep.video) {
+        const video = document.createElement('video');
+        video.controls = true;
+        video.preload = 'metadata';
+        video.setAttribute('playsinline', '');
+        const vsrc = document.createElement('source');
+        vsrc.setAttribute('src', ep.video);
+        vsrc.setAttribute('type', 'video/mp4');
+        video.appendChild(vsrc);
+
+        const dl = document.createElement('a');
+        dl.className = 'download-btn';
+        dl.href = ep.video;
+        dl.setAttribute('download', 'FoM-Ni-gAni-EP0' + ep.number + '.mp4');
+        dl.textContent = 'Download episode';
+
+        card.append(video, dl);
+      } else {
+        const audio = document.createElement('audio');
+        audio.controls = true;
+        audio.preload = 'metadata';
+        const asrc = document.createElement('source');
+        asrc.setAttribute('src', ep.audio);
+        asrc.setAttribute('type', 'audio/mpeg');
+        audio.appendChild(asrc);
+        card.appendChild(audio);
+      }
+
+      list.appendChild(card);
+    });
+  })
+  .catch(() => {
+    document.getElementById('episode-list').textContent =
+      'Episodes could not be loaded. Please refresh the page.';
+  });
+</script>
+
+<!-- 2. Episode search: shows episodes related to the words the visitor types -->
+<script>
+window.episodesReady.then(function () {
+  const input = document.getElementById('episode-search');
+  const list = document.getElementById('episode-list');
+  const cards = Array.from(document.querySelectorAll('.episode-card'));
+  const noResults = document.getElementById('no-results');
+
+  // Prepare each episode: its title, its description and its related words
+  const items = cards.map((card, index) => {
+    return {
+      card: card,
+      order: index,
+      score: 0,
+      title: card.querySelector('h3').textContent.toLowerCase(),
+      body: Array.from(card.querySelectorAll('p')).map((p) => p.textContent).join(' ').toLowerCase(),
+      extra: (card.dataset.keywords || '').toLowerCase()
+    };
+  });
+
+  function update() {
+    // Split into words; "matatus" also finds "matatu"
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean)
+      .map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
+
+    // Score: title match counts most, then related words, then description
+    items.forEach((item) => {
+      item.score = 0;
+      words.forEach((w) => {
+        if (item.title.includes(w)) item.score += 3;
+        if (item.extra.includes(w)) item.score += 2;
+        if (item.body.includes(w)) item.score += 1;
+      });
+    });
+
+    // Keep episodes that relate to the search, best match first
+    const shown = items
+      .filter((item) => words.length === 0 || item.score > 0)
+      .sort((a, b) => (words.length ? b.score - a.score : 0) || a.order - b.order);
+
+    items.forEach((item) => { item.card.hidden = true; });
+    shown.forEach((item) => {
+      item.card.hidden = false;
+      list.appendChild(item.card);
+    });
+
+    noResults.hidden = shown.length > 0;
+  }
+
+  input.addEventListener('input', update);
+});
+</script>
+
+<!-- 3. Subscribe, resume playback, pause other episodes -->
+<script>
+  // --- Subscribe: saves emails as a JSON list in localStorage (demo) ---
   const form = document.getElementById('subscribe-form');
   const emailInput = document.getElementById('email-input');
   const msg = document.getElementById('subscribe-msg');
@@ -424,102 +479,47 @@ nav a:hover::after {
     msg.textContent = "Thanks for subscribing! You're on the list.";
     form.reset();
   });
-  // Resume where the visitor left off
-  document.querySelectorAll('audio, video').forEach(function (player) {
-    const key = 'progress:' + player.querySelector('source').getAttribute('src');
 
-    function restore() {
-      const saved = parseFloat(localStorage.getItem(key));
-      if (saved && saved < player.duration - 2) {
-        player.currentTime = saved;
-      }
-    }
+  // --- Resume where the visitor left off (waits for the episode cards) ---
+  window.episodesReady.then(function () {
+    document.querySelectorAll('audio, video').forEach(function (player) {
+      const key = 'progress:' + player.querySelector('source').getAttribute('src');
 
-    // jump to the saved time once the file is ready
-    if (player.readyState >= 1) {
-      restore();
-    } else {
-      player.addEventListener('loadedmetadata', restore);
-    }
-
-    // while playing, keep saving the current time
-    player.addEventListener('timeupdate', function () {
-      localStorage.setItem(key, player.currentTime);
-    });
-
-    // if it finishes, forget the position so it starts fresh next time
-    player.addEventListener('ended', function () {
-      localStorage.removeItem(key);
-    });
-  });
-</script></body>
-=======
-  <script>
-    const DB_KEY = "fom_podcast_subscribers";
-
-    function readDb() {
-      try {
-        const raw = localStorage.getItem(DB_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (error) {
-        console.error("Error reading from database:", error);
-        return [];
-      }
-    }
-
-    function writeDb(obj) {
-      if (!obj) {
-        return console.log("No object provided to write to the database.");
-      }
-      try {
-        const jsonData = JSON.stringify(obj, null, 2);
-        localStorage.setItem(DB_KEY, jsonData);
-        return console.log("Successfully wrote to the database.");
-      } catch (error) {
-        return console.error("Error writing to the database:", error);
-      }
-    }
-
-    function updateSubscriberCount() {
-      const list = readDb();
-      const el = document.getElementById("sub-count");
-      if (el && list.length > 0) {
-        el.textContent = `Saved subscribers in browser storage: ${list.length}`;
-      }
-    }
-
-    function handleSubscribe(event) {
-      event.preventDefault();
-      const input = event.target.querySelector('input[type="email"]');
-      const email = input.value.trim().toLowerCase();
-      if (!email) return;
-
-      const subscribers = readDb();
-      if (!subscribers.includes(email)) {
-        subscribers.push(email);
-        writeDb(subscribers);
-      }
-
-      updateSubscriberCount();
-      alert(`Asante! ${email} is subscribed to Fom Ni Gani? Podcast.`);
-      event.target.reset();
-    }
-
-    // Pause other episodes when one starts playing
-    document.addEventListener("play", function(e) {
-      if (e.target && e.target.tagName === "AUDIO") {
-        const audios = document.getElementsByTagName("audio");
-        for (let i = 0; i < audios.length; i++) {
-          if (audios[i] !== e.target) {
-            audios[i].pause();
-          }
+      function restore() {
+        const saved = parseFloat(localStorage.getItem(key));
+        if (saved && saved < player.duration - 2) {
+          player.currentTime = saved;
         }
       }
-    }, true);
 
-    updateSubscriberCount();
-  </script>
+      // jump to the saved time once the file is ready
+      if (player.readyState >= 1) {
+        restore();
+      } else {
+        player.addEventListener('loadedmetadata', restore);
+      }
+
+      // while playing, keep saving the current time
+      player.addEventListener('timeupdate', function () {
+        localStorage.setItem(key, player.currentTime);
+      });
+
+      // if it finishes, forget the position so it starts fresh next time
+      player.addEventListener('ended', function () {
+        localStorage.removeItem(key);
+      });
+    });
+  });
+
+  // --- Pause other episodes when one starts playing ---
+  document.addEventListener('play', function (e) {
+    if (e.target.tagName === 'AUDIO' || e.target.tagName === 'VIDEO') {
+      document.querySelectorAll('audio, video').forEach(function (p) {
+        if (p !== e.target) p.pause();
+      });
+    }
+  }, true);
+</script>
 
 </body>
->>>>>>> 6c2279213f035c4f0e13d341922c83999bd74979
 </html>
